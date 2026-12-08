@@ -49,6 +49,12 @@ function NotFoundLayout() {
 }
 
 export default function App() {
+  // Tells index.html's boot guard that the app really painted, so its
+  // "could not load" message only shows when the bundle genuinely failed.
+  React.useEffect(() => {
+    ;(window as unknown as { __ghorzaMounted?: boolean }).__ghorzaMounted = true
+  }, [])
+
   return (
     <>
       <ScrollToTop />

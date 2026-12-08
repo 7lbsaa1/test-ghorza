@@ -1,3 +1,5 @@
+import { asset } from '@/lib/asset'
+
 export type Category = 'scarves' | 'cardigans' | 'home'
 
 export type ProductImage = {
@@ -33,19 +35,19 @@ export const products: Product[] = [
     category: 'cardigans',
     price: 949,
     oldPrice: 1299,
-    cutout: '/images/cutouts/odd.png',
+    cutout: asset('/images/cutouts/odd.png'),
     blurb: {
       ar: 'كارديجان جراني سكوير متعمول بالإيد، كل مربع فيه لونه وحكايته.',
       en: 'A granny-square cardigan worked by hand, every square with its own colour and its own story.',
     },
     images: [
       {
-        src: '/images/products/odd-flat.jpg',
+        src: asset('/images/products/odd-flat.jpg'),
         alt: { ar: 'كارديجان جراني سكوير عنابي مفرود على خلفية عنابي', en: 'Burgundy granny-square cardigan laid flat on a burgundy backdrop' },
         kind: 'flat',
       },
       {
-        src: '/images/products/odd-mannequin.jpg',
+        src: asset('/images/products/odd-mannequin.jpg'),
         alt: { ar: 'كارديجان جراني سكوير عنابي على المانيكان', en: 'The burgundy granny-square cardigan worn on a mannequin' },
         kind: 'mannequin',
       },
@@ -57,19 +59,19 @@ export const products: Product[] = [
     category: 'cardigans',
     price: 999,
     oldPrice: 1299,
-    cutout: '/images/cutouts/marigold.png',
+    cutout: asset('/images/cutouts/marigold.png'),
     blurb: {
       ar: 'كارديجان كريمي بمربعات جراني سكوير برتقالي وبنفسجي، مربوط من الوسط.',
       en: 'A cream cardigan with orange and violet granny squares, tied at the waist.',
     },
     images: [
       {
-        src: '/images/products/marigold-flat.jpg',
+        src: asset('/images/products/marigold-flat.jpg'),
         alt: { ar: 'كارديجان مارِيجولد كريمي مفرود على خلفية عنابي', en: 'The cream Marigold cardigan laid flat on a burgundy backdrop' },
         kind: 'flat',
       },
       {
-        src: '/images/products/marigold-mannequin.jpg',
+        src: asset('/images/products/marigold-mannequin.jpg'),
         alt: { ar: 'كارديجان مارِيجولد على المانيكان', en: 'The Marigold cardigan worn on a mannequin' },
         kind: 'mannequin',
       },
@@ -81,19 +83,19 @@ export const products: Product[] = [
     category: 'scarves',
     price: 449,
     oldPrice: 599,
-    cutout: '/images/cutouts/shadow.png',
+    cutout: asset('/images/cutouts/shadow.png'),
     blurb: {
       ar: 'وشاح رمادي مقلوب بحواف مضلعة وشرابة على الطرفين.',
       en: 'A grey ribbed scarf with a soft fringe on both ends.',
     },
     images: [
       {
-        src: '/images/products/shadow-flat.jpg',
+        src: asset('/images/products/shadow-flat.jpg'),
         alt: { ar: 'وشاح رمادي ملفوف على خلفية عنابي', en: 'A grey scarf, coiled, on a burgundy backdrop' },
         kind: 'flat',
       },
       {
-        src: '/images/products/shadow-mannequin.jpg',
+        src: asset('/images/products/shadow-mannequin.jpg'),
         alt: { ar: 'وشاح شادو الرمادي على المانيكان', en: 'The Shadow scarf worn on a mannequin' },
         kind: 'mannequin',
       },
@@ -105,19 +107,19 @@ export const products: Product[] = [
     category: 'scarves',
     price: 449,
     oldPrice: 599,
-    cutout: '/images/cutouts/rouge.png',
+    cutout: asset('/images/cutouts/rouge.png'),
     blurb: {
       ar: 'وشاح عنابي بنقشة كروشيه وشرابة، دافي وخفيف في نفس الوقت.',
       en: 'A burgundy crochet scarf with a fringed edge, warm and light at once.',
     },
     images: [
       {
-        src: '/images/products/rouge-flat.jpg',
+        src: asset('/images/products/rouge-flat.jpg'),
         alt: { ar: 'وشاح عنابي كروشيه ملفوف على خلفية عنابي', en: 'A burgundy crochet scarf, coiled, on a burgundy backdrop' },
         kind: 'flat',
       },
       {
-        src: '/images/products/rouge-mannequin.jpg',
+        src: asset('/images/products/rouge-mannequin.jpg'),
         alt: { ar: 'وشاح روج العنابي على المانيكان', en: 'The Rouge scarf worn on a mannequin' },
         kind: 'mannequin',
       },
@@ -134,7 +136,7 @@ export const products: Product[] = [
     },
     images: [
       {
-        src: '/images/products/flory.jpg',
+        src: asset('/images/products/flory.jpg'),
         alt: { ar: 'سجادة كروشيه دايرية كريمي بحواف ورد على رخام', en: 'A round cream crochet mat with rose edges on a marble surface' },
         kind: 'flat',
       },

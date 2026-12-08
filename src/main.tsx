@@ -13,11 +13,16 @@ import App from './App'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { ThemeProvider } from './theme/ThemeProvider'
 
+// Vite sets BASE_URL to the deploy base ('/' locally and on Vercel,
+// '/test-ghorza/' on a GitHub Pages project site). The router has to use the
+// same base or every route 404s into a blank page on Pages.
+const routerBase = import.meta.env.BASE_URL.replace(/\/$/, '')
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
       <LanguageProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={routerBase || undefined}>
           <App />
         </BrowserRouter>
       </LanguageProvider>

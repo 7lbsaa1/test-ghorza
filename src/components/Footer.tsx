@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import PushpinTearFooter from '@/components/ui/pushpin-tear-footer'
+import { asset } from '@/lib/asset'
 import { useLang } from '@/i18n/LanguageProvider'
 import { useTheme } from '@/theme/ThemeProvider'
 
@@ -20,8 +21,8 @@ export function Footer() {
     <PushpinTearFooter
       brand={lang === 'ar' ? 'غرزة' : 'Ghorza'}
       name="Ghorza"
-      logo={<img src="/images/logo-on-dark.png" alt="غرزة" />}
-      logoHref="/"
+      logo={<img src={asset('/images/logo-on-dark.png')} alt="غرزة" />}
+      logoHref={import.meta.env.BASE_URL}
       socials={[
         { icon: 'ig', label: 'Instagram', href: INSTAGRAM },
         { icon: 'tiktok', label: 'TikTok', href: TIKTOK },

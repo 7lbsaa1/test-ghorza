@@ -6,6 +6,7 @@ import { useLang } from '@/i18n/LanguageProvider'
 import { useTheme } from '@/theme/ThemeProvider'
 import { SkyToggle } from '@/components/ui/sky-toggle'
 import { cn } from '@/lib/utils'
+import { asset } from '@/lib/asset'
 
 const INSTAGRAM = 'https://www.instagram.com/ghor_za6/'
 
@@ -14,12 +15,12 @@ function Logo() {
   return (
     <Link to="/" aria-label={`${t.brand} — ${t.brandLatin}`} className="flex items-center gap-2">
       <img
-        src="/images/logo-mark-on-light.png"
+        src={asset('/images/logo-mark-on-light.png')}
         alt={t.brand}
         className="h-10 w-auto sm:h-11 dark:hidden"
       />
       <img
-        src="/images/logo-mark-on-dark.png"
+        src={asset('/images/logo-mark-on-dark.png')}
         alt={t.brand}
         className="hidden h-10 w-auto sm:h-11 dark:block"
       />
