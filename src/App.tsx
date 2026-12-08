@@ -4,9 +4,12 @@ import { Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import Home from '@/pages/Home'
-import SizeChart from '@/pages/SizeChart'
-import Policy from '@/pages/Policy'
 import NotFound from '@/pages/NotFound'
+
+// Split the two secondary pages out of the first-paint bundle. The 404 stays
+// eager: it has to boot instantly on any unknown path.
+const SizeChart = React.lazy(() => import('@/pages/SizeChart'))
+const Policy = React.lazy(() => import('@/pages/Policy'))
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -58,7 +61,8 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <Routes>
+      <React.Suspense fallback={null}>
+        <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<Home />} />
           <Route path="size-chart" element={<SizeChart />} />
@@ -67,7 +71,8 @@ export default function App() {
           <Route path="policies/exchange-refund" element={<Policy kind="exchange" />} />
         </Route>
         <Route path="*" element={<NotFoundLayout />} />
-      </Routes>
+        </Routes>
+      </React.Suspense>
     </>
   )
 }

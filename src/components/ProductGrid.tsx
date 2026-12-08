@@ -94,7 +94,10 @@ export function ProductGrid({ onOpen }: Props) {
                   <img
                     src={image.src}
                     alt={image.alt[lang]}
+                    width={image.w}
+                    height={image.h}
                     loading="lazy"
+                    decoding="async"
                     className={cn(
                       'aspect-[3/4] w-full object-cover transition-transform duration-[900ms] ease-out',
                       framed

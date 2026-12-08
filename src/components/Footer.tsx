@@ -21,7 +21,7 @@ export function Footer() {
     <PushpinTearFooter
       brand={lang === 'ar' ? 'غرزة' : 'Ghorza'}
       name="Ghorza"
-      logo={<img src={asset('/images/logo-on-dark.png')} alt="غرزة" />}
+      logo={<img src={asset('/images/logo-on-dark.webp')} alt="غرزة" width={194} height={160} />}
       logoHref={import.meta.env.BASE_URL}
       socials={[
         { icon: 'ig', label: 'Instagram', href: INSTAGRAM },

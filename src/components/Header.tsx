@@ -15,13 +15,18 @@ function Logo() {
   return (
     <Link to="/" aria-label={`${t.brand} — ${t.brandLatin}`} className="flex items-center gap-2">
       <img
-        src={asset('/images/logo-mark-on-light.png')}
+        src={asset('/images/logo-mark-on-light.webp')}
         alt={t.brand}
+        width={236}
+        height={160}
+        fetchPriority="high"
         className="h-10 w-auto sm:h-11 dark:hidden"
       />
       <img
-        src={asset('/images/logo-mark-on-dark.png')}
+        src={asset('/images/logo-mark-on-dark.webp')}
         alt={t.brand}
+        width={236}
+        height={160}
         className="hidden h-10 w-auto sm:h-11 dark:block"
       />
       <span className="sr-only">{t.brandLatin}</span>

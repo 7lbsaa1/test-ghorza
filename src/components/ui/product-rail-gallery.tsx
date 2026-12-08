@@ -499,7 +499,21 @@ function SideArt({ uid, kind, color, trim }: { uid: string; kind: GarmentKind; c
 }
 
 function Photo({ src, alt, full }: { src: string; alt: string; full: boolean }) {
-  return <img src={src} alt={alt} draggable={false} className={`pointer-events-none absolute inset-x-0 bottom-0 size-auto w-full select-none object-contain object-top ${full ? "top-0 h-full" : "top-[8%] h-[92%]"}`} />;
+  // The rail is above the fold on every load: never lazy, and tell the browser
+  // this is the one thing worth fetching first.
+  return (
+    <img
+      src={src}
+      alt={alt}
+      width={568}
+      height={880}
+      loading="eager"
+      fetchPriority="high"
+      decoding="async"
+      draggable={false}
+      className={`pointer-events-none absolute inset-x-0 bottom-0 size-auto w-full select-none object-contain object-top ${full ? "top-0 h-full" : "top-[8%] h-[92%]"}`}
+    />
+  );
 }
 
 type Sim = {

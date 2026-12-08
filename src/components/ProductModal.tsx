@@ -143,6 +143,9 @@ export function ProductModal({ product, onClose }: Props) {
               <img
                 src={image.src}
                 alt={image.alt[lang]}
+                width={image.w}
+                height={image.h}
+                decoding="async"
                 draggable={false}
                 className="absolute inset-0 size-full object-cover"
                 style={{
@@ -178,7 +181,7 @@ export function ProductModal({ product, onClose }: Props) {
                       (i === index ? 'border-cream' : 'border-transparent opacity-70 hover:opacity-100')
                     }
                   >
-                    <img src={img.src} alt="" className="size-full object-cover" />
+                    <img src={img.src} alt="" width={img.w} height={img.h} loading="lazy" decoding="async" className="size-full object-cover" />
                   </button>
                 ))}
               </div>
