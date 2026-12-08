@@ -1,0 +1,21 @@
+.curved-loop-jacket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.curved-loop-svg {
+  /* the strip is Latin copy: keep it LTR even when the page is RTL,
+     otherwise the glyphs run off the end of the path and vanish */
+  direction: ltr;
+  unicode-bidi: isolate;
+  width: 100%;
+  aspect-ratio: 100 / 12;
+  overflow: visible;
+  display: block;
+  fill: currentColor;
+  user-select: none;
+  line-height: 1;
+}

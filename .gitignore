@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+*.tsbuildinfo
+
+# local env / editor
+.env
+.env.*
+.DS_Store
+.vscode/
+.idea/
+
+# logs and local scratch
+*.log
+__pycache__/
+*.pyc
+
+# model weights downloaded by the cutout script
+.u2net/

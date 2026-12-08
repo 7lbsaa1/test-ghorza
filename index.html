@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <title>غرزة · Ghorza</title>
+    <meta
+      name="description"
+      content="غرزة — قطع كروشيه هاند ميد متعمولة على المقاس. حكايـة بتبدأ بغُـرزة."
+    />
+    <meta name="theme-color" content="#48020D" />
+    <meta property="og:title" content="غرزة · Ghorza" />
+    <meta property="og:description" content="A story that begins with a stitch" />
+    <meta property="og:image" content="/images/logo-transparent-light.png" />
+    <script>
+      // Set language, direction and theme before first paint so nothing flashes.
+      (function () {
+        try {
+          var lang = localStorage.getItem('ghorza-lang') || 'ar';
+          var theme = localStorage.getItem('ghorza-theme');
+          if (!theme) {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          var el = document.documentElement;
+          el.lang = lang;
+          el.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          el.classList.toggle('dark', theme === 'dark');
+          el.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

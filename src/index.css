@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------
+   Ghorza palette
+   Light: cream paper, burgundy ink.   Dark: burgundy-black, cream ink.
+   --------------------------------------------------------------- */
+:root {
+  --gh-bg: #faf3e8;
+  --gh-bg-soft: #f2e6d4;
+  --gh-surface: #fffbf5;
+  --gh-fg: #48020d;
+  --gh-fg-muted: #7d4a51;
+  --gh-border: rgba(72, 2, 13, 0.14);
+  --gh-primary: #48020d;
+  --gh-primary-fg: #faf3e8;
+  --gh-ring: rgba(72, 2, 13, 0.35);
+  --gh-shadow: 0 1px 2px rgba(72, 2, 13, 0.06), 0 18px 40px -28px rgba(72, 2, 13, 0.5);
+}
+
+.dark {
+  --gh-bg: #1e0106;
+  --gh-bg-soft: #2b040d;
+  --gh-surface: #26030a;
+  --gh-fg: #faf3e8;
+  --gh-fg-muted: #cda9ab;
+  --gh-border: rgba(250, 243, 232, 0.16);
+  --gh-primary: #faf3e8;
+  --gh-primary-fg: #48020d;
+  --gh-ring: rgba(250, 243, 232, 0.4);
+  --gh-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 20px 44px -30px rgba(0, 0, 0, 0.9);
+}
+
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--gh-bg);
+  --color-foreground: var(--gh-fg);
+  --color-muted: var(--gh-bg-soft);
+  --color-muted-foreground: var(--gh-fg-muted);
+  --color-card: var(--gh-surface);
+  --color-card-foreground: var(--gh-fg);
+  --color-border: var(--gh-border);
+  --color-input: var(--gh-border);
+  --color-ring: var(--gh-ring);
+  --color-primary: var(--gh-primary);
+  --color-primary-foreground: var(--gh-primary-fg);
+  --color-secondary: var(--gh-bg-soft);
+  --color-secondary-foreground: var(--gh-fg);
+  --color-accent: var(--gh-bg-soft);
+  --color-accent-foreground: var(--gh-fg);
+
+  --color-burgundy: #48020d;
+  --color-burgundy-deep: #2c0108;
+  --color-cream: #faf3e8;
+  --color-night: #1e0106;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--gh-bg);
+    color: var(--gh-fg);
+    font-family: 'IBM Plex Sans Arabic', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100svh;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+
+  ::selection {
+    background: var(--gh-primary);
+    color: var(--gh-primary-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gh-ring);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@utility gh-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: 1.25rem;
+}
+
+@utility gh-rule {
+  border-top: 1px solid var(--gh-border);
+}
+
+@layer components {
+  .gh-eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gh-fg-muted);
+  }
+
+  .gh-card-shadow {
+    box-shadow: var(--gh-shadow);
+  }
+
+  .gh-panel {
+    background: var(--gh-surface);
+    border: 1px solid var(--gh-border);
+    border-radius: 1rem;
+  }
+
+  /* the little bow + squiggle flourishes on the size chart sheet */
+  .gh-doodle {
+    color: color-mix(in srgb, var(--gh-fg) 45%, transparent);
+  }
+}
+
+:lang(ar) .gh-eyebrow {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Arabic is a joined script: wide tracking breaks the joins */
+:lang(ar) [class*='tracking-'] {
+  letter-spacing: 0.01em;
+}
+
+.gh-marquee-text {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+@keyframes gh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gh-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gh-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gh-rise {
+  animation: gh-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gh-fade {
+  animation: gh-fade 0.4s ease both;
+}
+
+.gh-pop {
+  animation: gh-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-rise,
+  .gh-fade,
+  .gh-pop {
+    animation-duration: 0.01s !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hero rail — the pieces sit on a lifted burgundy panel in dark mode; a faint
+   cream rim keeps a burgundy garment from melting into the backdrop. */
+[data-slot="clothing-rail-hero"] img {
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.22));
+}
+
+.dark [data-slot="clothing-rail-hero"] img {
+  filter: drop-shadow(0 1px 0 rgba(250, 243, 232, 0.2))
+    drop-shadow(0 0 7px rgba(250, 243, 232, 0.16))
+    drop-shadow(0 14px 22px rgba(0, 0, 0, 0.6));
+}
