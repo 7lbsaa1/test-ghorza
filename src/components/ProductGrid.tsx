@@ -2,6 +2,7 @@ import * as React from 'react'
 
 import { useLang } from '@/i18n/LanguageProvider'
 import { products, type Category, type Product } from '@/data/products'
+import { GlowCard } from '@/components/ui/spotlight-card'
 import { cn } from '@/lib/utils'
 
 export function formatPrice(value: number, currency: string) {
@@ -84,13 +85,26 @@ export function ProductGrid({ onOpen }: Props) {
               className="group block text-start"
               aria-label={`${t.product.view}: ${product.name}`}
             >
-              <div
+              <GlowCard
+                customSize
+                glowColor="orange"
+                spread={40}
+                radius={12}
+                borderSize={3}
+                spotlightSize={240}
+                style={
+                  {
+                    '--saturation': 85,
+                    '--lightness': 66,
+                    '--wash-opacity': 0.3,
+                  } as React.CSSProperties
+                }
                 className={cn(
-                  'relative overflow-hidden rounded-xl border border-border bg-burgundy',
+                  'rounded-xl border border-border bg-burgundy',
                   framed && 'p-2.5 sm:p-3',
                 )}
               >
-                <div className={cn(framed && 'overflow-hidden rounded-md')}>
+                <div className="overflow-hidden rounded-[11px]">
                   <img
                     src={image.src}
                     alt={image.alt[lang]}
@@ -114,7 +128,7 @@ export function ProductGrid({ onOpen }: Props) {
                 <span className="pointer-events-none absolute inset-x-2.5 bottom-2.5 translate-y-2 rounded-full bg-cream/95 px-3 py-1.5 text-center text-[11.5px] font-medium text-burgundy opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   {t.product.view}
                 </span>
-              </div>
+              </GlowCard>
 
               <div className="mt-3 flex items-start justify-between gap-2">
                 <h3 className="text-[14.5px] font-medium leading-snug">{product.name}</h3>

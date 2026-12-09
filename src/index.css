@@ -212,3 +212,125 @@
     drop-shadow(0 0 7px rgba(250, 243, 232, 0.16))
     drop-shadow(0 14px 22px rgba(0, 0, 0, 0.6));
 }
+
+/* ---------------------------------------------------------------
+   Spotlight card — the 21st.dev jahed/spotlight-card effect, adapted.
+   The pointer is tracked once for the whole page in viewport
+   coordinates and the light is painted with background-attachment:
+   fixed, so every card shares the same moving highlight. The maths
+   (hue from --xp and --spread, the masked border ring, the blurred
+   bloom) is the original component's.
+   --------------------------------------------------------------- */
+[data-glow] {
+  --border-size: calc(var(--border, 2) * 1px);
+  --spotlight-size: calc(var(--size, 150) * 1px);
+  --hue: calc(var(--base, 0) + (var(--xp, 0) * var(--spread, 0)));
+  position: relative;
+  background-image: radial-gradient(
+    var(--spotlight-size) var(--spotlight-size) at calc(var(--x, 0) * 1px)
+      calc(var(--y, 0) * 1px),
+    hsl(
+      var(--hue, 210) calc(var(--saturation, 100) * 1%) calc(var(--lightness, 70) * 1%) /
+        var(--bg-spot-opacity, 0.1)
+    ),
+    transparent
+  );
+  background-attachment: fixed;
+  background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+
+[data-glow]::before,
+[data-glow]::after {
+  pointer-events: none;
+  content: '';
+  position: absolute;
+  inset: calc(var(--border-size) * -1);
+  border: var(--border-size) solid transparent;
+  border-radius: calc(var(--radius, 14) * 1px);
+  background-attachment: fixed;
+  background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  -webkit-mask: linear-gradient(transparent, transparent), linear-gradient(#fff, #fff);
+  mask: linear-gradient(transparent, transparent), linear-gradient(#fff, #fff);
+  -webkit-mask-clip: padding-box, border-box;
+  mask-clip: padding-box, border-box;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+[data-glow]::before {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at
+      calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px),
+    hsl(
+        var(--hue, 210) calc(var(--saturation, 100) * 1%) calc(var(--lightness, 50) * 1%) /
+          var(--border-spot-opacity, 1)
+      ),
+    transparent 100%
+  );
+  filter: brightness(2);
+}
+
+[data-glow]::after {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.5) calc(var(--spotlight-size) * 0.5) at
+      calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px),
+    hsl(0 100% 100% / var(--border-light-opacity, 1)),
+    transparent 100%
+  );
+}
+
+[data-glow] [data-glow] {
+  position: absolute;
+  inset: 0;
+  will-change: filter;
+  opacity: var(--outer, 1);
+  border-radius: calc(var(--radius, 14) * 1px);
+  border-width: calc(var(--border-size) * 20);
+  filter: blur(calc(var(--border-size) * 10));
+  background: none;
+  pointer-events: none;
+  border: none;
+}
+
+[data-glow] > [data-glow]::before {
+  inset: -10px;
+  border-width: 10px;
+}
+
+/* The card's own spotlight gradient sits behind the content, so on a card that
+   is mostly photo it never shows. This paints the same light over the content
+   as a screen blend: the photo catches the moving highlight instead of hiding it. */
+[data-glow] > [data-glow-wash] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: screen;
+  background-image: radial-gradient(
+    var(--spotlight-size) var(--spotlight-size) at calc(var(--x, 0) * 1px)
+      calc(var(--y, 0) * 1px),
+    hsl(
+      var(--hue, 210) calc(var(--saturation, 100) * 1%) calc(var(--lightness, 70) * 1%) /
+        var(--wash-opacity, 0.22)
+    ),
+    transparent 70%
+  );
+  background-attachment: fixed;
+  background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+
+/* Nothing glows until a real pointer has moved (see spotlight-card.tsx): a
+   phone never gets a light parked in the middle of the screen. */
+html:not([data-glow-live]) [data-glow]::before,
+html:not([data-glow-live]) [data-glow]::after,
+html:not([data-glow-live]) [data-glow] > [data-glow],
+html:not([data-glow-live]) [data-glow] > [data-glow-wash] {
+  opacity: 0;
+}
