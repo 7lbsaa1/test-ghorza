@@ -41,7 +41,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: 26px;
     max-width: 520px;
     width: 100%;
     animation: rise .8s cubic-bezier(.22,.61,.36,1) both;
@@ -78,35 +78,8 @@
     letter-spacing: 0;
     text-wrap: balance;
   }
-  .socials {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 6px;
-  }
-  .socials a {
-    width: 46px;
-    height: 46px;
-    border-radius: 999px;
-    border: 1px solid rgba(250,243,232,.34);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #FAF3E8;
-    transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
-  }
-  .socials a:hover,
-  .socials a:focus-visible {
-    background: rgba(250,243,232,.12);
-    border-color: rgba(250,243,232,.7);
-    transform: translateY(-1px);
-  }
-  .socials a:focus-visible { outline: 2px solid rgba(250,243,232,.8); outline-offset: 3px; }
-  .socials svg { width: 21px; height: 21px; display: block; }
   @media (prefers-reduced-motion: reduce) {
     .wrap { animation: none; }
-    .socials a { transition: none; }
   }
 </style>
 </head>
@@ -120,20 +93,6 @@
       <circle cx="12" cy="15.5" r="1.15" fill="currentColor" stroke="none" />
     </svg>
     <h1>تم قفل الموقع بواسطة الادمن</h1>
-    <div class="socials">
-      <a href="https://www.instagram.com/ghor_za6/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — ghor_za6">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
-        </svg>
-      </a>
-      <a href="https://www.tiktok.com/@ghorza6" target="_blank" rel="noopener noreferrer" aria-label="TikTok — ghorza6">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M16.6 3h-2.7v11.4a2.6 2.6 0 1 1-2.2-2.57V9.06a5.3 5.3 0 1 0 4.9 5.28V8.7a6.2 6.2 0 0 0 3.5 1.1V7.1a3.6 3.6 0 0 1-3.5-3.6V3Z" />
-        </svg>
-      </a>
-    </div>
   </main>
 </body>
 </html>
